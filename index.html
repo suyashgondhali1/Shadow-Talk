@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Voice Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container flex justify-between items-center">
+                <div class="logo">
+                    <h1>Voice Assistant</h1>
+                    <span class="status-indicator online">Offline Ready</span>
+                </div>
+                <button class="btn btn--secondary settings-btn" id="settingsBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"></path>
+                    </svg>
+                    Settings
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Interface -->
+        <main class="main-interface">
+            <div class="container">
+                <!-- Voice Status -->
+                <div class="voice-status">
+                    <div class="status-text" id="statusText">Ready to listen</div>
+                    <div class="wake-word-display" id="wakeWordDisplay">Say "Hey Assistant" to start</div>
+                </div>
+
+                <!-- Microphone Button -->
+                <div class="mic-container">
+                    <button class="mic-button" id="micButton">
+                        <svg class="mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring pulse-ring-2"></div>
+                    </button>
+                </div>
+
+                <!-- Waveform Visualization -->
+                <div class="waveform-container" id="waveformContainer">
+                    <div class="waveform">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Transcript Area -->
+                <div class="transcript-section">
+                    <div class="transcript-container">
+                        <h3>Transcript</h3>
+                        <div class="transcript-text" id="transcriptText">Click the microphone to start...</div>
+                    </div>
+                    
+                    <!-- Intent Recognition -->
+                    <div class="intent-container" id="intentContainer">
+                        <h3>Intent Recognition</h3>
+                        <div class="intent-display">
+                            <span class="intent-label" id="intentLabel">-</span>
+                            <span class="confidence-score" id="confidenceScore">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Response Area -->
+                <div class="response-section" id="responseSection">
+                    <h3>Assistant Response</h3>
+                    <div class="response-text" id="responseText"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Performance Metrics Dashboard -->
+        <section class="metrics-dashboard" id="metricsDashboard">
+            <div class="container">
+                <h2>Performance Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Wake Word</h4>
+                        <div class="metric-value" id="wakeWordLatency">45ms</div>
+                        <div class="metric-label">Latency</div>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-fill" style="width: 95.2%"></div>
+                        </div>
+                        <small>95.2% Accuracy</small>
+                    </div>
+                    <div class="metric-card">
+                        <h4>ASR</h4>
+                        <div class="metric-value" id="asrLatency">180ms</div>
+                        <div class="metric-label">Latency</div>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-fill" style="width: 91.8%"></div>
+                        </div>
+                        <small>91.8% Accuracy</small>
+                    </div>
+                    <div class="metric-card">
+                        <h4>NLU</h4>
+                        <div class="metric-value" id="nluLatency">35ms</div>
+                        <div class="metric-label">Latency</div>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-fill" style="width: 87.5%"></div>
+                        </div>
+                        <small>87.5% Accuracy</small>
+                    </div>
+                    <div class="metric-card">
+                        <h4>TTS</h4>
+                        <div class="metric-value" id="ttsLatency">250ms</div>
+                        <div class="metric-label">Latency</div>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-fill" style="width: 100%"></div>
+                        </div>
+                        <small>Synthesis Quality</small>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Memory</h4>
+                        <div class="metric-value" id="memoryUsage">320MB</div>
+                        <div class="metric-label">Usage</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>CPU</h4>
+                        <div class="metric-value" id="cpuUsage">65%</div>
+                        <div class="metric-label">Usage</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel hidden" id="settingsPanel">
+            <div class="settings-content">
+                <div class="settings-header">
+                    <h2>Settings</h2>
+                    <button class="close-btn" id="closeSettings">&times;</button>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Theme</h3>
+                    <div class="setting-item">
+                        <label for="themeToggle">Dark Mode</label>
+                        <input type="checkbox" id="themeToggle" checked>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Voice Configuration</h3>
+                    <div class="setting-item">
+                        <label for="wakeWordSelect">Wake Word</label>
+                        <select id="wakeWordSelect" class="form-control">
+                            <option value="Hey Assistant">Hey Assistant</option>
+                            <option value="OK Voice">OK Voice</option>
+                            <option value="Hello AI">Hello AI</option>
+                            <option value="Voice Command">Voice Command</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="languageSelect">Language</label>
+                        <select id="languageSelect" class="form-control">
+                            <option value="en-US">English (US)</option>
+                            <option value="en-UK">English (UK)</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="ja">Japanese</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="sensitivitySlider">Sensitivity</label>
+                        <input type="range" id="sensitivitySlider" min="1" max="10" value="7" class="slider">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Voice Commands</h3>
+                    <div class="voice-commands-list">
+                        <div class="command-example">"What's the weather like today?"</div>
+                        <div class="command-example">"Set a timer for 10 minutes"</div>
+                        <div class="command-example">"Play some relaxing music"</div>
+                        <div class="command-example">"Remind me to call mom at 3 PM"</div>
+                        <div class="command-example">"Turn on the living room lights"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Particle Background -->
+        <div class="particle-background" id="particleBackground"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
